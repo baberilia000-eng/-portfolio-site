@@ -1,7 +1,7 @@
 const REPO = "baberilia000-eng" + "/" + "-portfolio-site";
 const FILE_PATH = "data/site.json";
 const TOKEN_KEY = "gh_admin_token";
-const API_BASE = "https:" + "//" + "https://github.com" + "/repos/" + REPO + "/contents/" + FILE_PATH;
+const API_BASE = "https:" + "/" + "/" + "api" + "." + "github" + "." + "com" + "/repos/" + REPO + "/contents/" + FILE_PATH;
 
 let siteData = null;
 let fileSha = null;
