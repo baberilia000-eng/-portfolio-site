@@ -1,5 +1,11 @@
+const SVG_NS = "http:" + "//" + "www.w3.org" + "/2000/svg";
+
 const makeCover = (label) => "data:image/svg+xml;utf8," + encodeURIComponent(
-  `<svg xmlns="http://w3.org" width="600" height="400"><rect width="100%" height="100%" fill="#1f1911"/><rect x="16" y="16" width="568" height="368" rx="12" fill="none" stroke="#d4af37" stroke-opacity="0.35"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#f3d98b" font-family="Georgia,serif" font-size="24">${label}</text></svg>`
+  '<svg xmlns="' + SVG_NS + '" width="600" height="400">' +
+  '<rect width="100%" height="100%" fill="#1f1911"/>' +
+  '<rect x="16" y="16" width="568" height="368" rx="12" fill="none" stroke="#d4af37" stroke-opacity="0.35"/>' +
+  '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#f3d98b" font-family="Georgia,serif" font-size="24">' + label + '</text>' +
+  '</svg>'
 );
 
 let services = [];
@@ -20,7 +26,8 @@ if (logoEl) {
 
     if (logoClicks >= 5) {
       logoClicks = 0;
-      window.location.href = "./admin.html";
+      const base = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/");
+      window.location.href = base + "admin.html";
       return;
     }
 
@@ -49,12 +56,13 @@ function renderServices(filter = "all") {
 
 async function loadSiteData() {
   try {
-    const res = await fetch(`./data/site.json?t=${Date.now()}`);
+    const dataUrl = "./data/site.json" + "?t=" + Date.now();
+    const res = await fetch(dataUrl);
     if (!res.ok) return;
     const data = await res.json();
 
-    document.title = `${data.brand}${data.brandAccent} — ИИ-видео, музыка и фото на заказ`;
-    if (logoEl) logoEl.innerHTML = `${data.brand}<span>${data.brandAccent}</span>`;
+    document.title = data.brand + data.brandAccent + " — ИИ-видео, музыка и фото на заказ";
+    if (logoEl) logoEl.innerHTML = data.brand + "<span>" + data.brandAccent + "</span>";
 
     const badge = document.querySelector(".badge");
     if (badge) badge.textContent = data.badge;
@@ -68,7 +76,7 @@ async function loadSiteData() {
     if (data.avatar) {
       const avatarBox = document.querySelector(".avatar-box");
       if (avatarBox) {
-        avatarBox.innerHTML = `<img src="${data.avatar}" alt="Аватар" style="width:100%;height:100%;object-fit:cover;border-radius:15px;">`;
+        avatarBox.innerHTML = '<img src="' + data.avatar + '" alt="Аватар" style="width:100%;height:100%;object-fit:cover;border-radius:15px;">';
       }
     }
 
