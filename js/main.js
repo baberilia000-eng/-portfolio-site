@@ -8,6 +8,12 @@ const makeCover = (label) => "data:image/svg+xml;utf8," + encodeURIComponent(
   '</svg>'
 );
 
+// Заполняем заглушки для 3 постеров сразу при загрузке
+["ИИ-Видео", "ИИ-Музыка", "ИИ-Фото"].forEach((label, i) => {
+  const img = document.getElementById("poster-img-" + i);
+  if (img && !img.src) img.src = makeCover(label);
+});
+
 let services = [];
 const grid = document.getElementById("portfolio-grid");
 const filterBtns = document.querySelectorAll(".filter-btn");
@@ -29,8 +35,15 @@ burgerBtn?.addEventListener("click", () => setSidebar(true));
 closeSideBtn?.addEventListener("click", () => setSidebar(false));
 overlay?.addEventListener("click", () => setSidebar(false));
 
-// Переключение разделов (показывается только выбранный блок)
-function openTab(tabName) {
+function applyFilter(filterName) {
+  filterBtns.forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === filterName);
+  });
+  renderServices(filterName);
+}
+
+// Переключение разделов
+function openTab(tabName, filterName = null) {
   document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
   const target = document.getElementById("sec-" + tabName);
   if (target) target.classList.add("active");
@@ -39,6 +52,10 @@ function openTab(tabName) {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
 
+  if (tabName === "services") {
+    applyFilter(filterName || "all");
+  }
+
   setSidebar(false);
   window.scrollTo({ top: 0 });
 }
@@ -46,7 +63,8 @@ function openTab(tabName) {
 document.querySelectorAll("[data-tab]").forEach(el => {
   el.addEventListener("click", (e) => {
     e.preventDefault();
-    openTab(el.dataset.tab);
+    const filterName = el.dataset.openFilter || null;
+    openTab(el.dataset.tab, filterName);
   });
 });
 
@@ -118,6 +136,16 @@ async function loadSiteData() {
       }
     }
 
+    // Постеры на главном экране из админки
+    if (data.posters && data.posters.length) {
+      data.posters.forEach((p, i) => {
+        const img = document.getElementById("poster-img-" + i);
+        const title = document.getElementById("poster-title-" + i);
+        if (title && p.title) title.textContent = p.title;
+        if (img) img.src = p.image || makeCover(p.title || "Категория");
+      });
+    }
+
     const aboutP = document.querySelector(".about p");
     if (aboutP) aboutP.textContent = data.aboutText;
 
@@ -158,11 +186,7 @@ async function loadSiteData() {
 }
 
 filterBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    filterBtns.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderServices(btn.dataset.filter);
-  });
+  btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
 });
 
 if (grid) {
