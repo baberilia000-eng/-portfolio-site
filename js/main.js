@@ -7,7 +7,34 @@ const grid = document.getElementById("portfolio-grid");
 const filterBtns = document.querySelectorAll(".filter-btn");
 const modal = document.getElementById("modal");
 
+// Скрытый вход в админку по 5 быстрым кликам по логотипу
+let logoClicks = 0;
+let logoTimer = null;
+const logoEl = document.querySelector(".logo");
+
+if (logoEl) {
+  logoEl.addEventListener("click", (e) => {
+    e.preventDefault();
+    logoClicks++;
+    clearTimeout(logoTimer);
+
+    if (logoClicks >= 5) {
+      logoClicks = 0;
+      window.location.href = "./admin.html";
+      return;
+    }
+
+    logoTimer = setTimeout(() => {
+      if (logoClicks === 1) {
+        window.scrollTo({ top: 0 });
+      }
+      logoClicks = 0;
+    }, 2000);
+  });
+}
+
 function renderServices(filter = "all") {
+  if (!grid) return;
   const filtered = filter === "all" ? services : services.filter(item => item.category === filter);
   grid.innerHTML = filtered.map(item => `
     <article class="card" data-index="${services.indexOf(item)}">
@@ -22,21 +49,32 @@ function renderServices(filter = "all") {
 
 async function loadSiteData() {
   try {
-    const res = await fetch(`data/site.json?t=${Date.now()}`);
+    const res = await fetch(`./data/site.json?t=${Date.now()}`);
     if (!res.ok) return;
     const data = await res.json();
 
     document.title = `${data.brand}${data.brandAccent} — ИИ-видео, музыка и фото на заказ`;
-    document.querySelector(".logo").innerHTML = `${data.brand}<span>${data.brandAccent}</span>`;
-    document.querySelector(".badge").textContent = data.badge;
-    document.querySelector(".hero h1").textContent = data.heroTitle;
-    document.querySelector(".hero p").textContent = data.heroSubtitle;
+    if (logoEl) logoEl.innerHTML = `${data.brand}<span>${data.brandAccent}</span>`;
+
+    const badge = document.querySelector(".badge");
+    if (badge) badge.textContent = data.badge;
+
+    const h1 = document.querySelector(".hero h1");
+    if (h1) h1.textContent = data.heroTitle;
+
+    const heroP = document.querySelector(".hero p");
+    if (heroP) heroP.textContent = data.heroSubtitle;
 
     if (data.avatar) {
-      document.querySelector(".avatar-box").innerHTML = `<img src="${data.avatar}" alt="Аватар" style="width:100%;height:100%;object-fit:cover;border-radius:15px;">`;
+      const avatarBox = document.querySelector(".avatar-box");
+      if (avatarBox) {
+        avatarBox.innerHTML = `<img src="${data.avatar}" alt="Аватар" style="width:100%;height:100%;object-fit:cover;border-radius:15px;">`;
+      }
     }
 
-    document.querySelector(".about p").textContent = data.aboutText;
+    const aboutP = document.querySelector(".about p");
+    if (aboutP) aboutP.textContent = data.aboutText;
+
     const stats = document.querySelectorAll(".stat");
     if (stats[0]) {
       stats[0].querySelector("strong").textContent = data.stat1Value;
@@ -66,42 +104,21 @@ filterBtns.forEach(btn => {
   });
 });
 
-grid.addEventListener("click", (e) => {
-  const card = e.target.closest(".card");
-  if (!card || card.classList.contains("card--static")) return;
-  const service = services[card.dataset.index];
-  document.getElementById("modal-img").src = service.image || makeCover(service.title);
-  document.getElementById("modal-cat").textContent = service.categoryLabel;
-  document.getElementById("modal-title").textContent = service.title;
-  document.getElementById("modal-desc").textContent = service.description;
-  modal.classList.add("open");
-});
+if (grid) {
+  grid.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card || card.classList.contains("card--static")) return;
+    const service = services[card.dataset.index];
+    document.getElementById("modal-img").src = service.image || makeCover(service.title);
+    document.getElementById("modal-cat").textContent = service.categoryLabel;
+    document.getElementById("modal-title").textContent = service.title;
+    document.getElementById("modal-desc").textContent = service.description;
+    modal.classList.add("open");
+  });
+}
 
-document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
-document.getElementById("modal-order").addEventListener("click", () => modal.classList.remove("open"));
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+document.getElementById("modal-close")?.addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modal-order")?.addEventListener("click", () => modal.classList.remove("open"));
+modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
 loadSiteData();
-// Скрытый вход в админку по 5 быстрым кликам по логотипу
-let logoClicks = 0;
-let logoTimer = null;
-
-document.querySelector(".logo").addEventListener("click", (e) => {
-  e.preventDefault();
-  logoClicks++;
-  clearTimeout(logoTimer);
-
-  if (logoClicks >= 5) {
-    logoClicks = 0;
-    window.location.href = "admin.html";
-    return;
-  }
-
-  // Если не успели нажать 5 раз за 2 секунды — счетчик сбрасывается
-  logoTimer = setTimeout(() => {
-    if (logoClicks === 1) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    logoClicks = 0;
-  }, 2000);
-});
