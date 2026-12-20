@@ -3,18 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Портфолио дизайнера и иллюстратора</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Портфолио дизайнера</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="header">
     <div class="container header__inner">
       <a href="#" class="logo">Alina<span>.art</span></a>
       <nav class="nav">
-        <a href="#works">Мои работы</a>
+        <a href="#works">Работы</a>
         <a href="#about">Обо мне</a>
         <a href="#contacts" class="btn btn--small">Написать мне</a>
       </nav>
@@ -22,24 +19,23 @@
   </header>
 
   <main>
+    <!-- Приветственный баннер с переливом цветов -->
     <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <span class="badge">✨ Открыта к интересным проектам</span>
-          <h1>Создаю <em>нежный и живой</em> дизайн с характером</h1>
-          <p>Привет! Я графический дизайнер и иллюстратор. Рисую, оформляю бренды и делаю визуал, в который влюбляются с первого взгляда.</p>
-          <div class="hero__actions">
-            <a href="#works" class="btn">Посмотреть работы</a>
-            <a href="#contacts" class="btn btn--outline">Обсудить идею</a>
+      <div class="container">
+        <div class="hero__banner">
+          <div class="hero__content">
+            <span class="badge">✨ Открыта к новым проектам</span>
+            <h1>Привет! Я создаю визуал, который притягивает взгляд</h1>
+            <p>Графический дизайн, иллюстрации и оформление проектов. Делаю стильно, смело и с вниманием к деталям.</p>
+            <div class="hero__actions">
+              <a href="#works" class="btn btn--glow">Смотреть работы</a>
+              <a href="#contacts" class="btn btn--glass">Обсудить идею</a>
+            </div>
           </div>
-        </div>
-        <div class="hero__card">
-          <div class="avatar-placeholder">
-            <span>Место для твоего фото</span>
-          </div>
-          <div class="hero__card-caption">
-            <strong>Дизайнер & Иллюстратор</strong>
-            <span>Брендинг • Иллюстрации • Веб</span>
+          <div class="hero__avatar">
+            <div class="avatar-box">
+              <span>Фото / Арт</span>
+            </div>
           </div>
         </div>
       </div>
@@ -48,12 +44,9 @@
     <section id="works" class="works">
       <div class="container">
         <div class="works__head">
-          <div>
-            <h2>Избранные проекты</h2>
-            <p class="subtitle">Работы, созданные с вниманием к каждой детали</p>
-          </div>
+          <h2>Мои проекты</h2>
           <div class="filters" id="filters">
-            <button class="filter-btn active" data-filter="all">Все работы</button>
+            <button class="filter-btn active" data-filter="all">Все</button>
             <button class="filter-btn" data-filter="branding">Брендинг</button>
             <button class="filter-btn" data-filter="illustration">Иллюстрации</button>
             <button class="filter-btn" data-filter="web">Веб-дизайн</button>
@@ -66,23 +59,23 @@
     <section id="about" class="about">
       <div class="container about__inner">
         <div>
-          <h2>Немного обо мне</h2>
-          <p>Для меня дизайн — это не просто картинки, а способ передать настроение и ценности человека или проекта. Внимательно слушаю пожелания, предлагаю свежие идеи и бережно довожу каждый макет до идеала.</p>
+          <h2>Обо мне</h2>
+          <p>Помогаю идеям обрести яркую визуальную форму. Работаю в современном стиле, соблюдаю дедлайны и превращаю задачи в запоминающийся дизайн.</p>
         </div>
         <div class="stats">
-          <div class="stat"><strong>30+</strong><span>готовых проектов</span></div>
-          <div class="stat"><strong>100%</strong><span>с душой и в срок</span></div>
+          <div class="stat"><strong>30+</strong><span>проектов</span></div>
+          <div class="stat"><strong>100%</strong><span>в срок</span></div>
         </div>
       </div>
     </section>
 
     <section id="contacts" class="contacts">
       <div class="container contacts__box">
-        <h2>Давай создадим что-то красивое вместе</h2>
-        <p>Напиши мне в удобный мессенджер — расскажи о своей задаче, и я помогу воплотить её в жизнь.</p>
+        <h2>Готовы обсудить проект?</h2>
+        <p>Напиши мне в мессенджер — обсудим задачу, сроки и детали.</p>
         <div class="contacts__links">
-          <a href="https://t.me" target="_blank" class="btn">Написать в Telegram</a>
-          <a href="https://vk.com" target="_blank" class="btn btn--outline">Написать во ВКонтакте</a>
+          <a href="https://t.me" target="_blank" class="btn btn--glow">Telegram</a>
+          <a href="https://vk.com" target="_blank" class="btn btn--glass">ВКонтакте</a>
         </div>
       </div>
     </section>
@@ -106,6 +99,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
