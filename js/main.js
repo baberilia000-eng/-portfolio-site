@@ -13,30 +13,40 @@ const grid = document.getElementById("portfolio-grid");
 const filterBtns = document.querySelectorAll(".filter-btn");
 const modal = document.getElementById("modal");
 
-// Управление мобильным сайдбаром
+// Открытие и закрытие сайдбара
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("sidebar-overlay");
 const burgerBtn = document.getElementById("burger-btn");
+const closeSideBtn = document.getElementById("close-side-btn");
 
-function toggleSidebar(forceClose = false) {
+function setSidebar(open) {
   if (!sidebar || !overlay) return;
-  if (forceClose) {
-    sidebar.classList.remove("open");
-    overlay.classList.remove("open");
-  } else {
-    sidebar.classList.toggle("open");
-    overlay.classList.toggle("open");
-  }
+  sidebar.classList.toggle("open", open);
+  overlay.classList.toggle("open", open);
 }
 
-burgerBtn?.addEventListener("click", () => toggleSidebar());
-overlay?.addEventListener("click", () => toggleSidebar(true));
+burgerBtn?.addEventListener("click", () => setSidebar(true));
+closeSideBtn?.addEventListener("click", () => setSidebar(false));
+overlay?.addEventListener("click", () => setSidebar(false));
 
-document.querySelectorAll(".side-link").forEach(link => {
-  link.addEventListener("click", () => {
-    document.querySelectorAll(".side-link").forEach(l => l.classList.remove("active"));
-    link.classList.add("active");
-    toggleSidebar(true);
+// Переключение разделов (показывается только выбранный блок)
+function openTab(tabName) {
+  document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+  const target = document.getElementById("sec-" + tabName);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll(".side-link").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+
+  setSidebar(false);
+  window.scrollTo({ top: 0 });
+}
+
+document.querySelectorAll("[data-tab]").forEach(el => {
+  el.addEventListener("click", (e) => {
+    e.preventDefault();
+    openTab(el.dataset.tab);
   });
 });
 
@@ -59,7 +69,7 @@ document.querySelectorAll(".logo").forEach(logoEl => {
 
     logoTimer = setTimeout(() => {
       if (logoClicks === 1) {
-        window.scrollTo({ top: 0 });
+        openTab("hero");
       }
       logoClicks = 0;
     }, 2000);
@@ -131,7 +141,7 @@ async function loadSiteData() {
     if (sideVk && data.vk) sideVk.href = data.vk;
 
     if (data.steps && data.steps.length) {
-      const stepCards = document.querySelectorAll("#steps .card");
+      const stepCards = document.querySelectorAll("#sec-steps .card");
       data.steps.forEach((st, i) => {
         if (!stepCards[i]) return;
         stepCards[i].querySelector(".card__cat").textContent = st.num;
@@ -169,7 +179,10 @@ if (grid) {
 }
 
 document.getElementById("modal-close")?.addEventListener("click", () => modal.classList.remove("open"));
-document.getElementById("modal-order")?.addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("modal-order")?.addEventListener("click", () => {
+  modal.classList.remove("open");
+  openTab("contacts");
+});
 modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
 loadSiteData();
