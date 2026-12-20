@@ -65,13 +65,13 @@ function renderServicesEditor() {
 
       <div class="row-2" style="margin-top:8px;">
         <div>
-          <label>2. Пример видео (.mp4, до 20 МБ)</label>
-          <input type="file" accept="video/mp4,video/webm" onchange="uploadServiceMedia(this, ${i}, 'video')">
+          <label>2. Пример видео (любой формат до 20 МБ)</label>
+          <input type="file" onchange="uploadServiceMedia(this, ${i}, 'video')">
           ${s.video ? `<div class="media-badge">🎬 Видео прикреплено <button type="button" style="background:none;border:none;color:#fca5a5;cursor:pointer;margin-left:6px;" onclick="siteData.services[${i}].video='';renderServicesEditor()">✕</button></div>` : ""}
         </div>
         <div>
-          <label>3. Пример трека (.mp3 / .wav)</label>
-          <input type="file" accept="audio/*" onchange="uploadServiceMedia(this, ${i}, 'audio')">
+          <label>3. Пример трека (mp3 / wav / ogg)</label>
+          <input type="file" onchange="uploadServiceMedia(this, ${i}, 'audio')">
           ${s.audio ? `<div class="media-badge">🎵 Аудио прикреплено <button type="button" style="background:none;border:none;color:#fca5a5;cursor:pointer;margin-left:6px;" onclick="siteData.services[${i}].audio='';renderServicesEditor()">✕</button></div>` : ""}
         </div>
       </div>
