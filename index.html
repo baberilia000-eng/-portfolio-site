@@ -4,17 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alina.AI — ИИ-видео, музыка и фото на заказ</title>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
-  <!-- Верхняя панель с кнопкой открытия сайдбара -->
-  <header class="topbar">
-    <div class="topbar__left">
-      <button class="burger-btn" id="burger-btn" aria-label="Меню">☰</button>
-      <a href="#" class="logo">Alina<span>.AI</span></a>
-    </div>
-    <button type="button" class="btn btn--small" data-tab="contacts">Заказать проект</button>
-  </header>
+  <!-- Узкая левая рейка (всегда видна сбоку) -->
+  <div class="side-rail">
+    <button class="burger-btn" id="burger-btn" aria-label="Открыть меню">☰</button>
+  </div>
+
+  <!-- Плавающая кнопка заказа в правом нижнем углу -->
+  <button type="button" class="btn floating-order" data-tab="contacts">✨ Заказать проект</button>
 
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
@@ -43,20 +42,24 @@
     </div>
   </aside>
 
-  <!-- Основной контент: показывается только активный раздел -->
+  <!-- Основной контент -->
   <main class="main-area" id="main-area">
     <!-- Раздел 1: Главный экран -->
     <section id="sec-hero" class="tab-section active">
       <div class="hero">
         <div class="container">
+          <div class="hero__top-brand">
+            <a href="#" class="logo">Alina<span>.AI</span></a>
+            <span class="badge">✨ Принимаю заказы на ИИ-контент</span>
+          </div>
+
           <div class="hero__banner">
             <div class="hero__content">
-              <span class="badge">✨ Принимаю заказы на ИИ-контент</span>
               <h1>Создаю ИИ-видео, музыку и фото под ваши задачи</h1>
               <p>Генеративные ролики, уникальные треки с вокалом и нейрофотосессии без студий и съемочной группы. Быстро, стильно и под ключ.</p>
               <div class="hero__actions">
                 <button type="button" class="btn" data-tab="services">Смотреть услуги и цены</button>
-                <button type="button" class="btn btn--glass" data-tab="contacts">Заказать проект</button>
+                <button type="button" class="btn btn--glass" data-tab="steps">Как строится работа</button>
               </div>
             </div>
             <div class="hero__avatar">
@@ -66,7 +69,7 @@
             </div>
           </div>
 
-          <!-- 3 карточки направлений прямо на главном экране -->
+          <!-- 3 карточки направлений в ряд -->
           <div class="hero-cards">
             <div class="card hero-card" data-tab="services">
               <div class="card__body">
