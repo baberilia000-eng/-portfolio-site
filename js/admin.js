@@ -1,6 +1,7 @@
-const REPO = "baberilia000-eng/-portfolio-site";
+const REPO = "baberilia000-eng" + "/" + "-portfolio-site";
 const FILE_PATH = "data/site.json";
 const TOKEN_KEY = "gh_admin_token";
+const API_BASE = "https:" + "//" + "https://github.com" + "/repos/" + REPO + "/contents/" + FILE_PATH;
 
 let siteData = null;
 let fileSha = null;
@@ -37,8 +38,8 @@ async function initAdmin() {
   status.textContent = "Проверка токена и загрузка данных...";
 
   try {
-    const res = await fetch(`https://github.com{REPO}/contents/${FILE_PATH}?t=${Date.now()}`, {
-      headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
+    const res = await fetch(API_BASE + "?t=" + Date.now(), {
+      headers: { Authorization: "token " + token, Accept: "application/vnd.github.v3+json" }
     });
     if (!res.ok) throw new Error("Неверный токен или не найден файл data/site.json");
 
@@ -180,10 +181,10 @@ async function saveSiteData() {
 
   try {
     const content = b64EncodeUnicode(JSON.stringify(siteData, null, 2));
-    const res = await fetch(`https://github.com{REPO}/contents/${FILE_PATH}`, {
+    const res = await fetch(API_BASE, {
       method: "PUT",
       headers: {
-        Authorization: `token ${getToken()}`,
+        Authorization: "token " + getToken(),
         Accept: "application/vnd.github.v3+json",
         "Content-Type": "application/json"
       },
