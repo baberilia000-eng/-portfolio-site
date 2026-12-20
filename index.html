@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио дизайнера</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">STUDIO.DESIGN</a>
+      <nav class="nav">
+        <a href="#works">Работы</a>
+        <a href="#about">Обо мне</a>
+        <a href="#contacts" class="btn btn--small">Связаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Открыта к новым заказам</span>
+        <h1>Создаю визуал, который выделяет бренд и продаёт</h1>
+        <p>Графический дизайн, иллюстрации и оформление проектов под ключ. Только проверенные и готовые кейсы.</p>
+        <div class="hero__actions">
+          <a href="#works" class="btn">Смотреть портфолио</a>
+          <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="works">
+      <div class="container">
+        <div class="works__head">
+          <h2>Избранные работы</h2>
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="branding">Брендинг</button>
+            <button class="filter-btn" data-filter="illustration">Иллюстрации</button>
+            <button class="filter-btn" data-filter="web">Веб-дизайн</button>
+          </div>
+        </div>
+        <div class="grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about__inner">
+        <div>
+          <h2>Коротко обо мне</h2>
+          <p>Помогаю бизнесу и авторам упаковать идеи в сильную визуальную форму. Работаю аккуратно, соблюдаю дедлайны и всегда на связи.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>30+</strong><span>реализованных проектов</span></div>
+          <div class="stat"><strong>100%</strong><span>соблюдение сроков</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="contacts">
+      <div class="container contacts__box">
+        <h2>Готовы начать проект?</h2>
+        <p>Напишите мне в мессенджер — обсудим задачу, сроки и стоимость.</p>
+        <div class="contacts__links">
+          <a href="https://t.me" target="_blank" class="btn">Написать в Telegram</a>
+          <a href="https://vk.com" target="_blank" class="btn btn--outline">Написать во ВКонтакте</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Все права защищены</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно просмотра работы -->
+  <div class="modal" id="modal">
+    <div class="modal__content">
+      <button class="modal__close" id="modal-close">&times;</button>
+      <img src="" alt="" id="modal-img">
+      <div class="modal__info">
+        <span class="modal__cat" id="modal-cat"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
