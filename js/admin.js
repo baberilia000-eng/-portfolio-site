@@ -6,6 +6,19 @@ const API_BASE = "https:" + "/" + "/" + "api" + "." + "github" + "." + "com" + "
 let siteData = null;
 let fileSha = null;
 
+const DEFAULT_STEPS = [
+  { num: "Шаг 01", title: "Идея и референсы", text: "Вы описываете задачу своими словами или кидаете примеры — я помогаю собрать точное ТЗ." },
+  { num: "Шаг 02", title: "Генерация и монтаж", text: "Подбираю нейросети, делаю несколько вариантов кадров, звука или сцен и собираю в единый результат." },
+  { num: "Шаг 03", title: "Правки и готовый файл", text: "Докручиваю детали по вашим комментариям и отдаю материалы в высоком качестве." }
+];
+
+function switchTab(name, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.remove("hidden");
+  btn.classList.add("active");
+}
+
 function getToken() {
   return localStorage.getItem(TOKEN_KEY) || "";
 }
@@ -46,9 +59,14 @@ async function initAdmin() {
     const json = await res.json();
     fileSha = json.sha;
     siteData = JSON.parse(b64DecodeUnicode(json.content.replace(/\n/g, "")));
+    if (!siteData.steps || !siteData.steps.length) {
+      siteData.steps = JSON.parse(JSON.stringify(DEFAULT_STEPS));
+    }
 
     document.getElementById("authBox").classList.add("hidden");
     document.getElementById("adminBox").classList.remove("hidden");
+    document.getElementById("saveBar").classList.remove("hidden");
+    document.getElementById("logoutBtn").classList.remove("hidden");
     fillForm();
   } catch (err) {
     status.textContent = "Ошибка: " + err.message;
@@ -76,6 +94,7 @@ function fillForm() {
     img.classList.remove("hidden");
   }
   renderServicesEditor();
+  renderStepsEditor();
 }
 
 function compressImage(file, maxWidth = 600, quality = 0.78) {
@@ -138,8 +157,30 @@ function renderServicesEditor() {
       <label>Описание услуги</label>
       <textarea onchange="siteData.services[${i}].description = this.value">${s.description}</textarea>
       <label>Обложка / Пример работы</label>
-      <input type="file" accept="image/*" onchange="uploadServiceImg(this, ${i})">
-      ${s.image ? `<img src="${s.image}" class="preview-img">` : ""}
+      <div class="avatar-row">
+        ${s.image ? `<img src="${s.image}" class="preview-img">` : ""}
+        <input type="file" accept="image/*" onchange="uploadServiceImg(this, ${i})">
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderStepsEditor() {
+  const box = document.getElementById("stepsEditor");
+  box.innerHTML = siteData.steps.map((st, i) => `
+    <div class="srv-item">
+      <div class="row-2">
+        <div>
+          <label>Метка шага</label>
+          <input type="text" value="${st.num.replace(/"/g, "&quot;")}" onchange="siteData.steps[${i}].num = this.value">
+        </div>
+        <div>
+          <label>Заголовок шага</label>
+          <input type="text" value="${st.title.replace(/"/g, "&quot;")}" onchange="siteData.steps[${i}].title = this.value">
+        </div>
+      </div>
+      <label>Описание шага</label>
+      <textarea onchange="siteData.steps[${i}].text = this.value">${st.text}</textarea>
     </div>
   `).join("");
 }
@@ -197,7 +238,7 @@ async function saveSiteData() {
     if (!res.ok) throw new Error("Не удалось сохранить изменения");
     const updated = await res.json();
     fileSha = updated.content.sha;
-    status.textContent = "Готово! Изменения сохранены и появятся на сайте через 1 минуту.";
+    status.textContent = "Готово! Обновится на сайте через 1 минуту.";
   } catch (err) {
     status.textContent = "Ошибка: " + err.message;
   } finally {
