@@ -13,12 +13,38 @@ const grid = document.getElementById("portfolio-grid");
 const filterBtns = document.querySelectorAll(".filter-btn");
 const modal = document.getElementById("modal");
 
+// Управление мобильным сайдбаром
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("sidebar-overlay");
+const burgerBtn = document.getElementById("burger-btn");
+
+function toggleSidebar(forceClose = false) {
+  if (!sidebar || !overlay) return;
+  if (forceClose) {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("open");
+  } else {
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("open");
+  }
+}
+
+burgerBtn?.addEventListener("click", () => toggleSidebar());
+overlay?.addEventListener("click", () => toggleSidebar(true));
+
+document.querySelectorAll(".side-link").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".side-link").forEach(l => l.classList.remove("active"));
+    link.classList.add("active");
+    toggleSidebar(true);
+  });
+});
+
 // Скрытый вход в админку по 5 быстрым кликам по логотипу
 let logoClicks = 0;
 let logoTimer = null;
-const logoEl = document.querySelector(".logo");
 
-if (logoEl) {
+document.querySelectorAll(".logo").forEach(logoEl => {
   logoEl.addEventListener("click", (e) => {
     e.preventDefault();
     logoClicks++;
@@ -38,7 +64,7 @@ if (logoEl) {
       logoClicks = 0;
     }, 2000);
   });
-}
+});
 
 function renderServices(filter = "all") {
   if (!grid) return;
@@ -62,7 +88,9 @@ async function loadSiteData() {
     const data = await res.json();
 
     document.title = data.brand + data.brandAccent + " — ИИ-видео, музыка и фото на заказ";
-    if (logoEl) logoEl.innerHTML = data.brand + "<span>" + data.brandAccent + "</span>";
+    document.querySelectorAll(".logo").forEach(el => {
+      el.innerHTML = data.brand + "<span>" + data.brandAccent + "</span>";
+    });
 
     const badge = document.querySelector(".badge");
     if (badge) badge.textContent = data.badge;
@@ -96,6 +124,11 @@ async function loadSiteData() {
     const links = document.querySelectorAll(".contacts__links a");
     if (links[0] && data.telegram) links[0].href = data.telegram;
     if (links[1] && data.vk) links[1].href = data.vk;
+
+    const sideTg = document.getElementById("side-tg");
+    const sideVk = document.getElementById("side-vk");
+    if (sideTg && data.telegram) sideTg.href = data.telegram;
+    if (sideVk && data.vk) sideVk.href = data.vk;
 
     if (data.steps && data.steps.length) {
       const stepCards = document.querySelectorAll("#steps .card");
