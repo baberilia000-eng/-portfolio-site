@@ -73,3 +73,6 @@ h1, h2, .logo { font-family: Georgia, serif; }
   .hero__banner, .about__inner { grid-template-columns: 1fr; padding: 28px 20px; }
   .nav a:not(.btn) { display: none; }
 }
+.card--static { cursor: default; }
+.card--static:hover { transform: none; border-color: var(--border); }
+.card__text { color: var(--muted); font-size: 14px; margin-top: 8px; }
