@@ -1,17 +1,25 @@
-const SVG_NS = "http:" + "/" + "/" + "www" + "." + "w3" + "." + "org" + "/2000/svg";
-
-const makeCover = (label) => "data:image/svg+xml;utf8," + encodeURIComponent(
-  '<svg xmlns="' + SVG_NS + '" width="600" height="400">' +
-  '<rect width="100%" height="100%" fill="#1f1911"/>' +
-  '<rect x="16" y="16" width="568" height="368" rx="12" fill="none" stroke="#d4af37" stroke-opacity="0.35"/>' +
-  '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#f3d98b" font-family="Georgia,serif" font-size="24">' + label + '</text>' +
-  '</svg>'
-);
+function makeCover(label) {
+  const c = document.createElement("canvas");
+  c.width = 600;
+  c.height = 400;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#1f1911";
+  ctx.fillRect(0, 0, 600, 400);
+  ctx.strokeStyle = "rgba(212, 175, 55, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(16, 16, 568, 368);
+  ctx.fillStyle = "#f3d98b";
+  ctx.font = "26px Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label, 300, 200);
+  return c.toDataURL("image/png");
+}
 
 // Заполняем заглушки для 3 постеров сразу при загрузке
 ["ИИ-Видео", "ИИ-Музыка", "ИИ-Фото"].forEach((label, i) => {
   const img = document.getElementById("poster-img-" + i);
-  if (img && !img.src) img.src = makeCover(label);
+  if (img) img.src = makeCover(label);
 });
 
 let services = [];
@@ -136,7 +144,6 @@ async function loadSiteData() {
       }
     }
 
-    // Постеры на главном экране из админки
     if (data.posters && data.posters.length) {
       data.posters.forEach((p, i) => {
         const img = document.getElementById("poster-img-" + i);
