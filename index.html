@@ -3,134 +3,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Админка сайта</title>
-  <style>
-    :root {
-      --bg: #090806;
-      --card: #14110d;
-      --input: #0e0c09;
-      --text: #f7f3eb;
-      --muted: #a69d8e;
-      --gold: #d4af37;
-      --gold-light: #f3d98b;
-      --border: rgba(212, 175, 55, 0.25);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px 16px 60px; }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    h1 { font-family: Georgia, serif; font-size: 28px; margin-bottom: 20px; }
-    h1 span { color: var(--gold); }
-    h2 { font-family: Georgia, serif; font-size: 20px; margin-bottom: 14px; color: var(--gold-light); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
-    input[type="text"], input[type="password"], select, textarea {
-      width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--input); color: var(--text); font-size: 14px; font-family: inherit;
-    }
-    textarea { min-height: 76px; resize: vertical; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .btn {
-      display: inline-block; padding: 11px 22px; border-radius: 99px; border: none;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #120e08;
-      font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 14px;
-    }
-    .btn--secondary { background: #1e1810; color: var(--gold-light); border: 1px solid var(--border); }
-    .btn--danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 12px; font-size: 12px; margin-top: 0; }
-    .hidden { display: none; }
-    .preview-img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); margin-top: 8px; display: block; background: #0e0c09; }
-    .srv-item { background: var(--input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .srv-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .srv-num { color: var(--gold); font-weight: 700; font-size: 13px; }
-    .status { margin-top: 12px; font-size: 14px; color: var(--gold-light); }
-    @media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
-  </style>
+  <title>Alina.AI — ИИ-видео, музыка и фото на заказ</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="wrap">
-  <h1>✨ Панель управления <span>сайтом</span></h1>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">Alina<span>.AI</span></a>
+      <nav class="nav">
+        <a href="#services">Услуги</a>
+        <a href="#steps">Как заказать</a>
+        <a href="#about">Обо мне</a>
+        <a href="#contacts" class="btn btn--small">Обсудить задачу</a>
+      </nav>
+    </div>
+  </header>
 
-  <div id="authBox" class="card">
-    <label>Вставь токен доступа GitHub (нужно сделать один раз):</label>
-    <input type="password" id="tokenInput" placeholder="ghp_...">
-    <button class="btn" onclick="saveToken()">Войти в админку</button>
-    <div class="status" id="authStatus"></div>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero__banner">
+          <div class="hero__content">
+            <span class="badge">✨ Принимаю заказы на ИИ-контент</span>
+            <h1>Создаю ИИ-видео, музыку и фото под ваши задачи</h1>
+            <p>Генеративные ролики, уникальные треки с вокалом и нейрофотосессии без студий и съемочной группы. Быстро, стильно и под ключ.</p>
+            <div class="hero__actions">
+              <a href="#services" class="btn">Смотреть услуги</a>
+              <a href="#contacts" class="btn btn--glass">Заказать проект</a>
+            </div>
+          </div>
+          <div class="hero__avatar">
+            <div class="avatar-box">
+              <span>Фото / Аватар</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="works">
+      <div class="container">
+        <div class="works__head">
+          <h2>Что можно заказать</h2>
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">Все услуги</button>
+            <button class="filter-btn" data-filter="video">ИИ-Видео</button>
+            <button class="filter-btn" data-filter="music">ИИ-Музыка</button>
+            <button class="filter-btn" data-filter="photo">ИИ-Фото</button>
+          </div>
+        </div>
+        <div class="grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section id="steps" class="works">
+      <div class="container">
+        <div class="works__head">
+          <h2>Чек-лист работы</h2>
+        </div>
+        <div class="grid">
+          <div class="card card--static">
+            <div class="card__body">
+              <span class="card__cat">Шаг 01</span>
+              <h3 class="card__title">Идея и референсы</h3>
+              <p class="card__text">Вы описываете задачу своими словами или кидаете примеры — я помогаю собрать точное ТЗ.</p>
+            </div>
+          </div>
+          <div class="card card--static">
+            <div class="card__body">
+              <span class="card__cat">Шаг 02</span>
+              <h3 class="card__title">Генерация и монтаж</h3>
+              <p class="card__text">Подбираю нейросети, делаю несколько вариантов кадров, звука или сцен и собираю в единый результат.</p>
+            </div>
+          </div>
+          <div class="card card--static">
+            <div class="card__body">
+              <span class="card__cat">Шаг 03</span>
+              <h3 class="card__title">Правки и готовый файл</h3>
+              <p class="card__text">Докручиваю детали по вашим комментариям и отдаю материалы в высоком качестве.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about__inner">
+        <div>
+          <h2>Обо мне</h2>
+          <p>Специализируюсь на создании контента с помощью современных нейросетей. Помогаю брендам, блогерам и музыкантам получать эффектный визуал и звук без долгих съемок и лишних затрат.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>от 1 дня</strong><span>срок выполнения</span></div>
+          <div class="stat"><strong>100%</strong><span>уникальный контент</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="contacts">
+      <div class="container contacts__box">
+        <h2>Готовы запустить проект?</h2>
+        <p>Напишите в мессенджер, что нужно сделать (видео, трек или фото) — сориентирую по срокам и стоимости.</p>
+        <div class="contacts__links">
+          <a href="https://t.me" target="_blank" class="btn">Telegram</a>
+          <a href="https://vk.com" target="_blank" class="btn btn--glass">ВКонтакте</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Alina.AI — ИИ-видео, музыка и фото на заказ</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal__content">
+      <button class="modal__close" id="modal-close">&times;</button>
+      <img src="" alt="" id="modal-img">
+      <div class="modal__info">
+        <span class="modal__cat" id="modal-cat"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <div style="margin-top: 18px;">
+          <a href="#contacts" class="btn btn--small" id="modal-order">Заказать эту услугу</a>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div id="adminBox" class="hidden">
-    <div class="card">
-      <h2>1. Шапка и главный баннер</h2>
-      <div class="row-2">
-        <div>
-          <label>Имя / Бренд</label>
-          <input type="text" id="fBrand">
-        </div>
-        <div>
-          <label>Приставка (акцент)</label>
-          <input type="text" id="fBrandAccent">
-        </div>
-      </div>
-      <label>Плашка над заголовком</label>
-      <input type="text" id="fBadge">
-      <label>Главный заголовок</label>
-      <input type="text" id="fHeroTitle">
-      <label>Подзаголовок</label>
-      <textarea id="fHeroSubtitle"></textarea>
-      <label>Фото / Аватар (сжимается автоматически)</label>
-      <input type="file" accept="image/*" onchange="uploadAvatar(this)">
-      <img id="avatarPreview" class="preview-img hidden" src="" alt="Аватар">
-    </div>
-
-    <div class="card">
-      <h2>2. Услуги и цены (чек-лист)</h2>
-      <div id="servicesEditor"></div>
-      <button type="button" class="btn btn--secondary" onclick="addService()">+ Добавить услугу</button>
-    </div>
-
-    <div class="card">
-      <h2>3. Обо мне и контакты</h2>
-      <label>Текст «Обо мне»</label>
-      <textarea id="fAboutText"></textarea>
-      <div class="row-2">
-        <div>
-          <label>Цифра 1 (например: от 1 дня)</label>
-          <input type="text" id="fStat1Val">
-        </div>
-        <div>
-          <label>Подпись 1</label>
-          <input type="text" id="fStat1Lab">
-        </div>
-      </div>
-      <div class="row-2">
-        <div>
-          <label>Цифра 2 (например: 100%)</label>
-          <input type="text" id="fStat2Val">
-        </div>
-        <div>
-          <label>Подпись 2</label>
-          <input type="text" id="fStat2Lab">
-        </div>
-      </div>
-      <div class="row-2">
-        <div>
-          <label>Ссылка на Telegram</label>
-          <input type="text" id="fTelegram" placeholder="https://t.me">
-        </div>
-        <div>
-          <label>Ссылка на ВКонтакте</label>
-          <input type="text" id="fVk" placeholder="https://vk.com">
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <button type="button" class="btn" id="saveBtn" onclick="saveSiteData()">💾 Сохранить изменения на сайт</button>
-      <button type="button" class="btn btn--secondary" style="margin-left:8px;" onclick="logout()">Выйти</button>
-      <div class="status" id="statusMsg"></div>
-    </div>
-  </div>
-</div>
-
-<script src="js/admin.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
