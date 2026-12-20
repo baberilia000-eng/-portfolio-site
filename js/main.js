@@ -82,3 +82,26 @@ document.getElementById("modal-order").addEventListener("click", () => modal.cla
 modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
 loadSiteData();
+// Скрытый вход в админку по 5 быстрым кликам по логотипу
+let logoClicks = 0;
+let logoTimer = null;
+
+document.querySelector(".logo").addEventListener("click", (e) => {
+  e.preventDefault();
+  logoClicks++;
+  clearTimeout(logoTimer);
+
+  if (logoClicks >= 5) {
+    logoClicks = 0;
+    window.location.href = "admin.html";
+    return;
+  }
+
+  // Если не успели нажать 5 раз за 2 секунды — счетчик сбрасывается
+  logoTimer = setTimeout(() => {
+    if (logoClicks === 1) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    logoClicks = 0;
+  }, 2000);
+});
