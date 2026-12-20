@@ -4,143 +4,145 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alina.AI — ИИ-видео, музыка и фото на заказ</title>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
-  <!-- Мобильная шапка -->
-  <header class="mobile-header">
-    <a href="#" class="logo mobile-logo">Alina<span>.AI</span></a>
-    <button class="burger-btn" id="burger-btn" aria-label="Открыть меню">☰</button>
+  <!-- Верхняя панель с кнопкой открытия сайдбара -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="burger-btn" id="burger-btn" aria-label="Меню">☰</button>
+      <a href="#" class="logo">Alina<span>.AI</span></a>
+    </div>
+    <a href="#contacts" class="btn btn--small" data-tab="contacts">Заказать проект</a>
   </header>
 
-  <!-- Затемнение фона при открытии меню на телефоне -->
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-  <div class="layout">
-    <!-- Боковой сайдбар -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar__top">
-        <a href="#" class="logo" id="main-logo">Alina<span>.AI</span></a>
-        <div class="sidebar__status">● Открыта к заказам</div>
-
-        <nav class="sidebar__nav">
-          <a href="#top" class="side-link active">Главный экран</a>
-          <a href="#services" class="side-link">Услуги и цены</a>
-          <a href="#steps" class="side-link">Чек-лист работы</a>
-          <a href="#about" class="side-link">Обо мне</a>
-          <a href="#contacts" class="side-link">Контакты</a>
-        </nav>
+  <!-- Выдвижной сайдбар -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__top">
+      <div class="sidebar__head">
+        <a href="#" class="logo">Alina<span>.AI</span></a>
+        <button class="close-side-btn" id="close-side-btn" aria-label="Закрыть">&times;</button>
       </div>
+      <div class="sidebar__status">● Открыта к заказам</div>
 
-      <div class="sidebar__bottom">
-        <span class="sidebar__hint">Быстрая связь:</span>
-        <a href="https://t.me" target="_blank" class="btn btn--full" id="side-tg">Написать в Telegram</a>
-        <a href="https://vk.com" target="_blank" class="btn btn--glass btn--full" id="side-vk">ВКонтакте</a>
-      </div>
-    </aside>
-
-    <!-- Основной контент справа -->
-    <div class="content-wrap" id="top">
-      <main>
-        <section class="hero">
-          <div class="container">
-            <div class="hero__banner">
-              <div class="hero__content">
-                <span class="badge">✨ Принимаю заказы на ИИ-контент</span>
-                <h1>Создаю ИИ-видео, музыку и фото под ваши задачи</h1>
-                <p>Генеративные ролики, уникальные треки с вокалом и нейрофотосессии без студий и съемочной группы. Быстро, стильно и под ключ.</p>
-                <div class="hero__actions">
-                  <a href="#services" class="btn">Смотреть услуги</a>
-                  <a href="#contacts" class="btn btn--glass">Заказать проект</a>
-                </div>
-              </div>
-              <div class="hero__avatar">
-                <div class="avatar-box">
-                  <span>Фото / Аватар</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="services" class="works">
-          <div class="container">
-            <div class="works__head">
-              <h2>Что можно заказать</h2>
-              <div class="filters" id="filters">
-                <button class="filter-btn active" data-filter="all">Все услуги</button>
-                <button class="filter-btn" data-filter="video">ИИ-Видео</button>
-                <button class="filter-btn" data-filter="music">ИИ-Музыка</button>
-                <button class="filter-btn" data-filter="photo">ИИ-Фото</button>
-              </div>
-            </div>
-            <div class="grid" id="portfolio-grid"></div>
-          </div>
-        </section>
-
-        <section id="steps" class="works">
-          <div class="container">
-            <div class="works__head">
-              <h2>Чек-лист работы</h2>
-            </div>
-            <div class="grid">
-              <div class="card card--static">
-                <div class="card__body">
-                  <span class="card__cat">Шаг 01</span>
-                  <h3 class="card__title">Идея и референсы</h3>
-                  <p class="card__text">Вы описываете задачу своими словами или кидаете примеры — я помогаю собрать точное ТЗ.</p>
-                </div>
-              </div>
-              <div class="card card--static">
-                <div class="card__body">
-                  <span class="card__cat">Шаг 02</span>
-                  <h3 class="card__title">Генерация и монтаж</h3>
-                  <p class="card__text">Подбираю нейросети, делаю несколько вариантов кадров, звука или сцен и собираю в единый результат.</p>
-                </div>
-              </div>
-              <div class="card card--static">
-                <div class="card__body">
-                  <span class="card__cat">Шаг 03</span>
-                  <h3 class="card__title">Правки и готовый файл</h3>
-                  <p class="card__text">Докручиваю детали по вашим комментариям и отдаю материалы в высоком качестве.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="about" class="about">
-          <div class="container about__inner">
-            <div>
-              <h2>Обо мне</h2>
-              <p>Специализируюсь на создании контента с помощью современных нейросетей. Помогаю брендам, блогерам и музыкантам получать эффектный визуал и звук без долгих съемок и лишних затрат.</p>
-            </div>
-            <div class="stats">
-              <div class="stat"><strong>от 1 дня</strong><span>срок выполнения</span></div>
-              <div class="stat"><strong>100%</strong><span>уникальный контент</span></div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contacts" class="contacts">
-          <div class="container contacts__box">
-            <h2>Готовы запустить проект?</h2>
-            <p>Напишите в мессенджер, что нужно сделать (видео, трек или фото) — сориентирую по срокам и стоимости.</p>
-            <div class="contacts__links">
-              <a href="https://t.me" target="_blank" class="btn">Telegram</a>
-              <a href="https://vk.com" target="_blank" class="btn btn--glass">ВКонтакте</a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <div class="container">
-          <p>© 2026 Alina.AI — ИИ-видео, музыка и фото на заказ</p>
-        </div>
-      </footer>
+      <nav class="sidebar__nav">
+        <button type="button" class="side-link active" data-tab="hero">Главный экран</button>
+        <button type="button" class="side-link" data-tab="services">Услуги и цены</button>
+        <button type="button" class="side-link" data-tab="steps">Чек-лист работы</button>
+        <button type="button" class="side-link" data-tab="about">Обо мне</button>
+        <button type="button" class="side-link" data-tab="contacts">Контакты</button>
+      </nav>
     </div>
-  </div>
+
+    <div class="sidebar__bottom">
+      <span class="sidebar__hint">Быстрая связь:</span>
+      <a href="https://t.me" target="_blank" class="btn btn--full" id="side-tg">Написать в Telegram</a>
+      <a href="https://vk.com" target="_blank" class="btn btn--glass btn--full" id="side-vk">ВКонтакте</a>
+    </div>
+  </aside>
+
+  <!-- Основной контент: показывается только активный раздел -->
+  <main class="main-area" id="main-area">
+    <!-- Раздел 1: Главный экран -->
+    <section id="sec-hero" class="tab-section active">
+      <div class="hero">
+        <div class="container">
+          <div class="hero__banner">
+            <div class="hero__content">
+              <span class="badge">✨ Принимаю заказы на ИИ-контент</span>
+              <h1>Создаю ИИ-видео, музыку и фото под ваши задачи</h1>
+              <p>Генеративные ролики, уникальные треки с вокалом и нейрофотосессии без студий и съемочной группы. Быстро, стильно и под ключ.</p>
+              <div class="hero__actions">
+                <button type="button" class="btn" data-tab="services">Смотреть услуги</button>
+                <button type="button" class="btn btn--glass" data-tab="contacts">Заказать проект</button>
+              </div>
+            </div>
+            <div class="hero__avatar">
+              <div class="avatar-box">
+                <span>Фото / Аватар</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 2: Услуги и цены -->
+    <section id="sec-services" class="tab-section works">
+      <div class="container">
+        <div class="works__head">
+          <h2>Что можно заказать</h2>
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">Все услуги</button>
+            <button class="filter-btn" data-filter="video">ИИ-Видео</button>
+            <button class="filter-btn" data-filter="music">ИИ-Музыка</button>
+            <button class="filter-btn" data-filter="photo">ИИ-Фото</button>
+          </div>
+        </div>
+        <div class="grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <!-- Раздел 3: Чек-лист работы -->
+    <section id="sec-steps" class="tab-section works">
+      <div class="container">
+        <div class="works__head">
+          <h2>Чек-лист работы</h2>
+        </div>
+        <div class="grid">
+          <div class="card card--static">
+            <div class="card__body">
+              <span class="card__cat">Шаг 01</span>
+              <h3 class="card__title">Идея и референсы</h3>
+              <p class="card__text">Вы описываете задачу своими словами или кидаете примеры — я помогаю собрать точное ТЗ.</p>
+            </div>
+          </div>
+          <div class="card card--static">
+            <div class="card__body">
+              <span class="card__cat">Шаг 02</span>
+              <h3 class="card__title">Генерация и монтаж</h3>
+              <p class="card__text">Подбираю нейросети, делаю несколько вариантов кадров, звука или сцен и собираю в единый результат.</p>
+            </div>
+          </div>
+          <div class="card card--static">
+            <div class="card__body">
+              <span class="card__cat">Шаг 03</span>
+              <h3 class="card__title">Правки и готовый файл</h3>
+              <p class="card__text">Докручиваю детали по вашим комментариям и отдаю материалы в высоком качестве.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 4: Обо мне -->
+    <section id="sec-about" class="tab-section about">
+      <div class="container about__inner">
+        <div>
+          <h2>Обо мне</h2>
+          <p>Специализируюсь на создании контента с помощью современных нейросетей. Помогаю брендам, блогерам и музыкантам получать эффектный визуал и звук без долгих съемок и лишних затрат.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>от 1 дня</strong><span>срок выполнения</span></div>
+          <div class="stat"><strong>100%</strong><span>уникальный контент</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 5: Контакты -->
+    <section id="sec-contacts" class="tab-section contacts">
+      <div class="container contacts__box">
+        <h2>Готовы запустить проект?</h2>
+        <p>Напишите в мессенджер, что нужно сделать (видео, трек или фото) — сориентирую по срокам и стоимости.</p>
+        <div class="contacts__links">
+          <a href="https://t.me" target="_blank" class="btn">Telegram</a>
+          <a href="https://vk.com" target="_blank" class="btn btn--glass">ВКонтакте</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <div class="modal" id="modal">
     <div class="modal__content">
@@ -151,12 +153,12 @@
         <h3 id="modal-title"></h3>
         <p id="modal-desc"></p>
         <div style="margin-top: 18px;">
-          <a href="#contacts" class="btn btn--small" id="modal-order">Заказать эту услугу</a>
+          <button type="button" class="btn btn--small" id="modal-order" data-tab="contacts">Заказать эту услугу</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
