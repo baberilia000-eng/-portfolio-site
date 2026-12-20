@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alina.AI — ИИ-видео, музыка и фото на заказ</title>
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
-  <!-- Узкая левая рейка (всегда видна сбоку) -->
+  <!-- Узкая левая рейка -->
   <div class="side-rail">
     <button class="burger-btn" id="burger-btn" aria-label="Открыть меню">☰</button>
   </div>
 
-  <!-- Плавающая кнопка заказа в правом нижнем углу -->
+  <!-- Плавающая кнопка заказа -->
   <button type="button" class="btn floating-order" data-tab="contacts">✨ Заказать проект</button>
 
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
@@ -58,7 +58,7 @@
               <h1>Создаю ИИ-видео, музыку и фото под ваши задачи</h1>
               <p>Генеративные ролики, уникальные треки с вокалом и нейрофотосессии без студий и съемочной группы. Быстро, стильно и под ключ.</p>
               <div class="hero__actions">
-                <button type="button" class="btn" data-tab="services">Смотреть услуги и цены</button>
+                <button type="button" class="btn" data-tab="services">Смотреть каталог услуг</button>
                 <button type="button" class="btn btn--glass" data-tab="steps">Как строится работа</button>
               </div>
             </div>
@@ -69,27 +69,29 @@
             </div>
           </div>
 
-          <!-- 3 карточки направлений в ряд -->
-          <div class="hero-cards">
-            <div class="card hero-card" data-tab="services">
-              <div class="card__body">
-                <span class="card__cat">01 • Видеопродакшн</span>
-                <h3 class="card__title">ИИ-Видео и клипы</h3>
-                <p class="card__text">Рекламные ролики, Reels, анимация персонажей и музыкальные клипы под ваш трек.</p>
+          <!-- 3 постера с картинками и подписями снизу -->
+          <div class="poster-grid">
+            <div class="poster-card" data-tab="services" data-open-filter="video">
+              <img class="poster-card__img" id="poster-img-0" src="" alt="ИИ-Видео">
+              <div class="poster-card__caption">
+                <span class="poster-card__title" id="poster-title-0">ИИ-Видео и клипы</span>
+                <span class="poster-card__arrow">Перейти в каталог →</span>
               </div>
             </div>
-            <div class="card hero-card" data-tab="services">
-              <div class="card__body">
-                <span class="card__cat">02 • Звук и вокал</span>
-                <h3 class="card__title">ИИ-Музыка и песни</h3>
-                <p class="card__text">Уникальные треки в любом жанре, песни в подарок, джинглы и дикторская озвучка.</p>
+
+            <div class="poster-card" data-tab="services" data-open-filter="music">
+              <img class="poster-card__img" id="poster-img-1" src="" alt="ИИ-Музыка">
+              <div class="poster-card__caption">
+                <span class="poster-card__title" id="poster-title-1">ИИ-Музыка и песни</span>
+                <span class="poster-card__arrow">Перейти в каталог →</span>
               </div>
             </div>
-            <div class="card hero-card" data-tab="services">
-              <div class="card__body">
-                <span class="card__cat">03 • Визуал</span>
-                <h3 class="card__title">Нейрофото и арты</h3>
-                <p class="card__text">Студийные фотосессии по вашему лицу, обложки для релизов и стильный визуал для брендов.</p>
+
+            <div class="poster-card" data-tab="services" data-open-filter="photo">
+              <img class="poster-card__img" id="poster-img-2" src="" alt="ИИ-Фото">
+              <div class="poster-card__caption">
+                <span class="poster-card__title" id="poster-title-2">Нейрофото и арты</span>
+                <span class="poster-card__arrow">Перейти в каталог →</span>
               </div>
             </div>
           </div>
@@ -187,6 +189,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
