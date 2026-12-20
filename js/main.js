@@ -1,4 +1,4 @@
-const SVG_NS = "http:" + "//" + "www.w3.org" + "/2000/svg";
+const SVG_NS = "http:" + "/" + "/" + "www" + "." + "w3" + "." + "org" + "/2000/svg";
 
 const makeCover = (label) => "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="' + SVG_NS + '" width="600" height="400">' +
@@ -96,6 +96,16 @@ async function loadSiteData() {
     const links = document.querySelectorAll(".contacts__links a");
     if (links[0] && data.telegram) links[0].href = data.telegram;
     if (links[1] && data.vk) links[1].href = data.vk;
+
+    if (data.steps && data.steps.length) {
+      const stepCards = document.querySelectorAll("#steps .card");
+      data.steps.forEach((st, i) => {
+        if (!stepCards[i]) return;
+        stepCards[i].querySelector(".card__cat").textContent = st.num;
+        stepCards[i].querySelector(".card__title").textContent = st.title;
+        stepCards[i].querySelector(".card__text").textContent = st.text;
+      });
+    }
 
     services = data.services || [];
     renderServices();
