@@ -31,7 +31,7 @@ function renderProjects(filter = "all") {
     ? projects
     : projects.filter(item => item.category === filter);
 
-  grid.innerHTML = filtered.map((item, idx) => `
+  grid.innerHTML = filtered.map(item => `
     <article class="card" data-index="${projects.indexOf(item)}">
       <img class="card__img" src="${item.image}" alt="${item.title}" loading="lazy">
       <div class="card__body">
